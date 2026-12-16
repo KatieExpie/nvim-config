@@ -1,0 +1,6 @@
+require("Katie.keymaps")
+require("Katie.tabs")
+require("Katie.line-numbers")
+
+require("Katie.lazy-nvim").init()
+require("Katie.colorscheme")
