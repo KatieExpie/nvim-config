@@ -72,6 +72,10 @@ function git_changes.get()
 
     local git_changes_end = string.format("%%#KatieStatisLineGitChangeEnd#")
 
+    if status.added == 0 and status.changed == 0 and status.removed == 0 then
+        return git_changes_end .. " "
+    end
+
     return git_add .. git_change .. git_remove .. git_changes_end
 end
 
