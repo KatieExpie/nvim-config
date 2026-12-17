@@ -4,7 +4,10 @@ function StatusLine.getStatusLine()
     return table.concat({
         require("Katie.status-line.mode").get(),
         require("Katie.status-line.path").get(),
-        "%#StatusLine#"
+        "%#StatusLine#",
+        "%=",
+        require("Katie.status-line.file-icon").get(),
+        require("Katie.status-line.ruler").get(),
     })
 end
 
