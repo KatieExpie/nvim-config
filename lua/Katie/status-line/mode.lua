@@ -1,5 +1,7 @@
 local mode = {}
 
+local utils = require("Katie.status-line.utils")
+
 local nvim_mode_icon = {
     n       = "NORMAL  ",
     nt      = "NORMAL  ",
@@ -26,21 +28,17 @@ local nvim_mode_colors = {
     error = vim.api.nvim_get_hl(0, { name = "Error", link = false }).fg
 }
 
-local function nvimHighlightToHex(nvim_highlight)
-    return string.format("#%06x", nvim_highlight)
-end
-
 local function setModeColor(color)
     vim.api.nvim_set_hl(0, "KatieStatisLineMode", { 
         fg = "#000000",
-        bg = nvimHighlightToHex(color), 
+        bg = utils.nvimHighlightToHex(color), 
         bold = true 
     })
 end
 
 local function setEndColor(color) 
     vim.api.nvim_set_hl(0, "KatieStatusLineModeEnd", {
-        fg = nvimHighlightToHex(color), 
+        fg = utils.nvimHighlightToHex(color), 
     })
 end
 
