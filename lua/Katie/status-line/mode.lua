@@ -36,9 +36,24 @@ local function setModeColor(color)
     })
 end
 
+local function determineBGColor()
+	local background = vim.api.nvim_get_hl(0, { name = "NonText", link = false }).fg 
+	local fallback_background = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false }).bg
+	
+	if vim.b.gitsigns_head == nil then
+        return utils.nvimHighlightToHex(fallback_background)
+    end
+
+    return utils.nvimHighlightToHex(background)
+end
+
 local function setEndColor(color) 
+    local background = vim.api.nvim_get_hl(0, { name = "Pmenu", link = false }).fg 
+	local fallback_background = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false }).fg
+
     vim.api.nvim_set_hl(0, "KatieStatusLineModeEnd", {
         fg = utils.nvimHighlightToHex(color), 
+        bg = determineBGColor()
     })
 end
 
