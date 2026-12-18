@@ -8,6 +8,7 @@ function StatusLine.getStatusLine()
         require("Katie.status-line.path").get(),
         "%#StatusLine#",
         "%=",
+        require("Katie.status-line.diagnostics").get(),
         require("Katie.status-line.file-icon").get(),
         require("Katie.status-line.ruler").get(),
     })
