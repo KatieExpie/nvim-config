@@ -42,7 +42,7 @@ local function getGitChangesHighlightGroups()
     })
 end
 
-function setGitChangesEndHighlightGroup()
+local function setGitChangesEndHighlightGroup()
     local forground = vim.api.nvim_get_hl(0, { name = "NonText", link = false }).fg
     local background = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false }).bg
 
@@ -58,7 +58,7 @@ function git_changes.get()
         return ""
     end
 
-    status = getGitStatus()
+    local status = getGitStatus()
     if status == nil then
         return ""
     end
