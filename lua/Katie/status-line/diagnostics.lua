@@ -20,7 +20,7 @@ local function setDiagnosticsHighlightGroup()
     local red    = vim.api.nvim_get_hl(0, { name = "Red", link = false }).fg
     local yellow = vim.api.nvim_get_hl(0, { name = "Yellow", link = false }).fg
     local purple = vim.api.nvim_get_hl(0, { name = "Purple", link = false }).fg
-    local green = vim.api.nvim_get_hl(0, { name = "Green", link = false }).fg
+    local green  = vim.api.nvim_get_hl(0, { name = "Green", link = false }).fg
 
     vim.api.nvim_set_hl(0, "KatieStatisLineErrorDiag", {
         fg = utils.nvimHighlightToHex(red),
