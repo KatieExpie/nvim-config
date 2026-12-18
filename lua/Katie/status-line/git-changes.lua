@@ -23,34 +23,34 @@ local function getGitChangesHighlightGroups()
 
     local background = vim.api.nvim_get_hl(0, { name = "NonText", link = false }).fg
 
-    vim.api.nvim_set_hl(0, "KatieStatisLineGitChangeAdd", { 
+    vim.api.nvim_set_hl(0, "KatieStatisLineGitChangeAdd", {
         fg = utils.nvimHighlightToHex(green_forground),
-        bg = utils.nvimHighlightToHex(background), 
-        bold = true 
-    }) 
+        bg = utils.nvimHighlightToHex(background),
+        bold = true
+    })
 
-    vim.api.nvim_set_hl(0, "KatieStatisLineGitChangeChanged", { 
+    vim.api.nvim_set_hl(0, "KatieStatisLineGitChangeChanged", {
         fg = utils.nvimHighlightToHex(yellow_forground),
-        bg = utils.nvimHighlightToHex(background), 
-        bold = true 
-    }) 
+        bg = utils.nvimHighlightToHex(background),
+        bold = true
+    })
 
-    vim.api.nvim_set_hl(0, "KatieStatisLineGitChangeRemoved", { 
+    vim.api.nvim_set_hl(0, "KatieStatisLineGitChangeRemoved", {
         fg = utils.nvimHighlightToHex(red_forground),
-        bg = utils.nvimHighlightToHex(background), 
-        bold = true 
-    }) 
+        bg = utils.nvimHighlightToHex(background),
+        bold = true
+    })
 end
 
 function setGitChangesEndHighlightGroup()
     local forground = vim.api.nvim_get_hl(0, { name = "NonText", link = false }).fg
-    local background = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false }).bg 
+    local background = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false }).bg
 
-    vim.api.nvim_set_hl(0, "KatieStatisLineGitChangeEnd", { 
+    vim.api.nvim_set_hl(0, "KatieStatisLineGitChangeEnd", {
         fg = utils.nvimHighlightToHex(forground),
-        bg = utils.nvimHighlightToHex(background), 
-        bold = true 
-    }) 
+        bg = utils.nvimHighlightToHex(background),
+        bold = true
+    })
 end
 
 function git_changes.get()
