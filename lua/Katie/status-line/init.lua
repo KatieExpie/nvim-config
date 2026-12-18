@@ -1,6 +1,6 @@
 local StatusLine = {}
 
-function StatusLine.getStatusLine() 
+function StatusLine.getStatusLine()
     return table.concat({
         require("Katie.status-line.mode").get(),
         require("Katie.status-line.git-branch").get(),
