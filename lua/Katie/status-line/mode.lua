@@ -37,7 +37,7 @@ local function setModeColor(color)
 end
 
 local function determineBGColor()
-	local background = vim.api.nvim_get_hl(0, { name = "NonText", link = false }).fg 
+	local background = vim.api.nvim_get_hl(0, { name = "NonText", link = false }).fg
 	local fallback_background = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false }).bg
 
 	if vim.b.gitsigns_head == nil then
