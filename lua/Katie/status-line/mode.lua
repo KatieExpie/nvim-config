@@ -48,9 +48,6 @@ local function determineBGColor()
 end
 
 local function setEndColor(color)
-    local background = vim.api.nvim_get_hl(0, { name = "Pmenu", link = false }).fg 
-	local fallback_background = vim.api.nvim_get_hl(0, { name = "StatusLine", link = false }).fg
-
     vim.api.nvim_set_hl(0, "KatieStatusLineModeEnd", {
         fg = utils.nvimHighlightToHex(color),
         bg = determineBGColor()
