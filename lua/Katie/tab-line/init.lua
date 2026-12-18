@@ -4,6 +4,7 @@ function tab_line.getTabLine()
     local tab_string = ""
 
     tab_string = tab_string .. require("Katie.tab-line.tab-start").get()
+    tab_string = tab_string .. require("Katie.tab-line.tabs").get()
 
     return tab_string
 end
