@@ -68,7 +68,7 @@ function git_changes.get()
 
     local git_add    = string.format("%%#KatieStatisLineGitChangeAdd# +%d ", status.added)
     local git_change = string.format("%%#KatieStatisLineGitChangeChanged# ~%d ", status.changed)
-    local git_remove = string.format("%%#KatieStatisLineGitChangeRemoved# +%d", status.removed)
+    local git_remove = string.format("%%#KatieStatisLineGitChangeRemoved# -%d", status.removed)
 
     local git_changes_end = string.format("%%#KatieStatisLineGitChangeEnd#")
 
