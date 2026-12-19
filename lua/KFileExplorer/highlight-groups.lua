@@ -10,6 +10,11 @@ function highlight_groups.create()
         bg = string.format("#%06x", vim.api.nvim_get_hl(0, { name = "Normal" }).bg),
         underline = true
     })
+
+    vim.api.nvim_set_hl(0, "KFileExplorerFolder", {
+        fg = string.format("#%06x", vim.api.nvim_get_hl(0, { name = "Blue" }).fg),
+        bg = string.format("#%06x", vim.api.nvim_get_hl(0, { name = "Normal" }).bg),
+    })
 end
 
 return highlight_groups
