@@ -27,6 +27,12 @@ function window.create(buffer, width, height)
     window_private.onColose()
 end
 
+function window.printFileTable(file_table)
+    for index = 1, #file_table do
+        window.appendText(file_table[index].text, file_table[index].highlight_group)
+    end
+end
+
 function window.appendText(text, highlight_group)
     local buffer_id = vim.api.nvim_win_get_buf(window.id)
 
