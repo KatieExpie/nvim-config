@@ -9,36 +9,6 @@ function buffer.create(width, height)
     buffer.setHeight(height)
 end
 
-function buffer.set(text)
-    vim.bo[buffer.id].modifiable = true
-    vim.api.nvim_buf_set_lines(
-        buffer.id,
-        0, -1,
-        false,
-        text)
-    vim.bo[buffer.id].modifiable = false
-end
-
-function buffer.append(text)
-    vim.bo[buffer.id].modifiable = true
-    vim.api.nvim_buf_set_lines(
-        buffer.id,
-        -1, -1,
-        false,
-        text)
-    vim.bo[buffer.id].modifiable = false
-end
-
-function buffer.clear()
-    vim.bo[buffer.id].modifiable = true
-    vim.api.nvim_buf_set_lines(
-        buffer.id,
-        0, -1,
-        false,
-        { })
-    vim.bo[buffer.id].modifiable = false
-end
-
 function buffer.getWidth()
     return buffer_private.width
 end

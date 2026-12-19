@@ -14,11 +14,54 @@ function window.create(buffer, width, height)
         col = window_private.getColPos(),
         row = window_private.getRowPos(),
         style = "minimal",
-        border = "rounded"
+        border = "rounded",
+        title = " File Explorere ",
+        title_pos = "center"
     })
 
     window_private.setOptions()
     window_private.preventBufferSwitch()
+    window_private.createHiglightNamespace()
+    window_private.line_amount = 0
+
+    window_private.onColose()
+end
+
+function window.appendText(text, highlight_group)
+    local buffer_id = vim.api.nvim_win_get_buf(window.id)
+
+    vim.bo[buffer_id].modifiable = true
+    vim.api.nvim_buf_set_lines(buffer_id, window_private.line_amount, window_private.line_amount, false, { text })
+    vim.api.nvim_buf_set_extmark(buffer_id, window_private.highlight_namespace, window_private.line_amount, 0, {
+        end_col = #text,
+        hl_group = highlight_group
+    })
+    vim.bo[buffer_id].modifiable = false
+
+    window_private.line_amount = window_private.line_amount + 1
+end
+
+function window.clearText()
+    window_private.line_amount = 0
+
+    vim.bo[buffer.id].modifiable = true
+    vim.api.nvim_buf_set_lines(
+        buffer.id,
+        0, -1,
+        false,
+        { })
+    vim.bo[buffer.id].modifiable = false
+end
+
+function window_private.onColose()
+    vim.api.nvim_create_autocmd("WinClosed", {
+        pattern = tostring(window.id),
+        once = true,
+        callback = function()
+            vim.fn.clearmatches()
+            vim.o.mouse = window_private.previous_mouse_state
+        end
+    })
 end
 
 function window_private.calculateRowAndColumnPos()
@@ -36,16 +79,12 @@ function window_private.calculateRowAndColumnPos()
 end
 
 function window_private.preventBufferSwitch()
-    local previous_mouse_state = vim.o.mouse
+    window_private.previous_mouse_state = vim.o.mouse
     vim.o.mouse = ""
+end
 
-    vim.api.nvim_create_autocmd("WinClosed", {
-        pattern = tostring(window.id),
-        once = true,
-        callback = function()
-            vim.o.mouse = previous_mouse_state
-        end
-    })
+function window_private.createHiglightNamespace()
+    window_private.highlight_namespace = vim.api.nvim_create_namespace("KFileManagerHighlight")
 end
 
 function window_private.getWidth()
@@ -76,7 +115,10 @@ function window_private.setOptions()
     vim.api.nvim_set_option_value("number", false, { win = window.id })
     vim.api.nvim_set_option_value("relativenumber", false, { win = window.id })
     vim.api.nvim_set_option_value("fillchars", "eob: ", { win = window.id })
-    vim.api.nvim_set_option_value("winhighlight", "NormalFloat:KFileExplorerNormal,FloatBorder:KFileExplorerBorder", { win = window.id })
+
+    vim.api.nvim_set_option_value("winhighlight",
+        "NormalFloat:KFileExplorerNormal,FloatBorder:KFileExplorerBorder,FloatTitle:KFileExplorerTitle",
+        { win = window.id })
 end
 
 return window
