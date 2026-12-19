@@ -18,6 +18,7 @@ function window.create(buffer, width, height)
     })
 
     window_private.setOptions()
+    window_private.preventBufferSwitch()
 end
 
 function window_private.calculateRowAndColumnPos()
@@ -32,6 +33,19 @@ function window_private.calculateRowAndColumnPos()
 
     window_private.row_position = math.floor((vim.o.lines - height) / 2)
     window_private.col_position = math.floor((vim.o.columns - width) / 2)
+end
+
+function window_private.preventBufferSwitch()
+    local previous_mouse_state = vim.o.mouse
+    vim.o.mouse = ""
+
+    vim.api.nvim_create_autocmd("WinClosed", {
+        pattern = tostring(window.id),
+        once = true,
+        callback = function()
+            vim.o.mouse = previous_mouse_state
+        end
+    })
 end
 
 function window_private.getWidth()
