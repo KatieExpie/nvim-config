@@ -22,6 +22,7 @@ local function open_window()
     vim.api.nvim_set_option_value("number", false, { win = window })
     vim.api.nvim_set_option_value("relativenumber", false, { win = window })
     vim.api.nvim_set_option_value("fillchars", "eob: ", { win = window })
+    vim.api.nvim_set_option_value("winhighlight", "NormalFloat:Normal,FloatBorder:Normal", { win = window })
 end
 
 vim.keymap.set("n", "<leader>tt", function() open_window() end)
