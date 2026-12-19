@@ -7,3 +7,5 @@ require("Katie.colorscheme")
 require("Katie.language-server")
 require("Katie.status-line").setup()
 require("Katie.tab-line").setup()
+
+require("Katie.file-explorer")
