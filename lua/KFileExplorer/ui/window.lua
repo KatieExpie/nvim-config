@@ -42,15 +42,13 @@ function window.appendText(text, highlight_group)
 end
 
 function window.clearText()
-    window_private.line_amount = 0
+    local buffer_id = vim.api.nvim_win_get_buf(window.id)
 
     vim.bo[buffer.id].modifiable = true
-    vim.api.nvim_buf_set_lines(
-        buffer.id,
-        0, -1,
-        false,
-        { })
+    vim.api.nvim_buf_set_lines(buffer_id, 0, -1, false, {})
     vim.bo[buffer.id].modifiable = false
+
+    window_private.line_amount = 0
 end
 
 function window_private.onColose()
