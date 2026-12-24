@@ -1,5 +1,8 @@
 ---@brief
---- The explorere
+--- The explorer
+
+local window = require("KFileExplorer.explorer.window")
+local explorer_buffer = require("KFileExplorer.explorer.buffer")
 
 local explorere = {}
 
@@ -7,6 +10,8 @@ local explorere = {}
 
 --- Opens the explorere
 function explorere.open()
+    local buffer = explorer_buffer.create()
+    window.open(buffer)
 end
 
 return explorere
