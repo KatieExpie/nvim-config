@@ -35,13 +35,24 @@ local function setXPos(position_arg)
     return position
 end
 
+--- Formats the hl_options in window information
+---@param window_information KFEWindow the window information
+---@return string
+local function formatHLOptions(window_information)
+    return window_information.normal_hl
+end
+
+local function setOptions(nvim_window)
+    vim.api.nvim_set_option_value("winhl", formatHLOptions(window.information), { win = nvim_window })
+end
+
 --- Opens the window
 ---@param buffer table a vim buffer
 function window.open(buffer)
     window.information.x_pos = setXPos(config.current_configuration.window_position)
     window.information.y_pos = math.floor((vim.o.lines - config.current_configuration.window_height) / 2)
 
-    vim.api.nvim_open_win(buffer, true, {
+    local nvim_window = vim.api.nvim_open_win(buffer, true, {
         relative = "editor",
 
         width = config.current_configuration.window_width,
@@ -53,7 +64,8 @@ function window.open(buffer)
         style = "minimal",
         border = "single"
     })
-end
 
+    setOptions(nvim_window)
+end
 
 return window
