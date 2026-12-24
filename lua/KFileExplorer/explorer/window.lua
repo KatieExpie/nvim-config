@@ -8,11 +8,14 @@ local window = {}
 ---@class KFEWindow
 ---@field x_pos integer
 ---@field y_pos integer
+---@field normal_hl string
 
 ---@type KFEWindow
 window.information = {
     x_pos = 0,
-    y_pos = 0
+    y_pos = 0,
+
+    normal_hl = "NormalFloat:KFENormal"
 }
 
 --- Sets the windows x position
