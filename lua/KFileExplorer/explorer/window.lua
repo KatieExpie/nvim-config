@@ -42,6 +42,8 @@ local function formatHLOptions(window_information)
     return window_information.normal_hl
 end
 
+--- Sets the window options
+---@param nvim_window table the window
 local function setOptions(nvim_window)
     vim.api.nvim_set_option_value("winhl", formatHLOptions(window.information), { win = nvim_window })
 end
