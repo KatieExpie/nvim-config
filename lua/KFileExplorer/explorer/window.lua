@@ -71,6 +71,15 @@ function window.open(buffer)
     })
 
     setOptions(nvim_window)
+
+    window.setModifiable(false)
+end
+
+--- Sets weather the window is modidiable
+---@param is_modidiable boolean
+function window.setModifiable(is_modidiable)
+    local buffer_id = vim.api.nvim_win_get_buf(0)
+    vim.bo[buffer_id].modifiable  = is_modidiable
 end
 
 return window
