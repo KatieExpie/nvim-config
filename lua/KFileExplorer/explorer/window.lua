@@ -1,0 +1,56 @@
+---@brief
+--- The window of the user will look over
+
+local config = require("KFileExplorer.config")
+
+local window = {}
+
+---@class KFEWindow
+---@field x_pos integer
+---@field y_pos integer
+
+---@type KFEWindow
+window.information = {
+    x_pos = 0,
+    y_pos = 0
+}
+
+--- Sets the windows x position
+---@param position_arg "center"|"left"|"right" the position argument
+---@returns integer
+local function setXPos(position_arg)
+    local position = 0
+
+    if position_arg == "center" then
+        position = math.floor((vim.o.columns - config.current_configuration.window_width) / 2)
+    elseif position_arg == "left" then
+        position = 0
+    elseif position_arg == "right" then
+        position = math.floor((vim.o.columns - config.current_configuration.window_width))
+    end
+
+    return position
+end
+
+--- Opens the window
+---@param buffer table a vim buffer
+function window.open(buffer)
+    window.information.x_pos = setXPos(config.current_configuration.window_position)
+    window.information.y_pos = math.floor((vim.o.lines - config.current_configuration.window_height) / 2)
+
+    vim.api.nvim_open_win(buffer, true, {
+        relative = "editor",
+
+        width = config.current_configuration.window_width,
+        height = config.current_configuration.window_height,
+
+        col = window.information.x_pos,
+        row = window.information.y_pos,
+
+        style = "minimal",
+        border = "single"
+    })
+end
+
+
+return window
