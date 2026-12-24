@@ -20,7 +20,7 @@ config.current_configuration = {
 }
 
 --- Sets the configurations used
----@param user_configuration table? user defined configurations
+---@param user_configuration KFEConfig? user defined configurations
 function config.setup(user_configuration)
     if user_configuration then
         config.current_configuration =
