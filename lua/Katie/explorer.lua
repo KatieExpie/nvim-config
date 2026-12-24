@@ -1,3 +1,3 @@
 local explorer = require("KFileExplorer")
 
-explorer.setup()
+explorer.setup({})
