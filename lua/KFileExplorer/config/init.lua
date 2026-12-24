@@ -14,8 +14,8 @@ config.current_configuration = {
     tab_style = "\t",
 
     -- window stuff
-    window_width = 50,
-    window_height = 50,
+    window_width = 70,
+    window_height = 40,
     window_position = "center"
 }
 
