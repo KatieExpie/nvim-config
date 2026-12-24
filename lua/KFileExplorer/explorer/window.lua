@@ -62,7 +62,7 @@ function window.open(buffer)
         row = window.information.y_pos,
 
         style = "minimal",
-        border = "single"
+        border = "rounded"
     })
 
     setOptions(nvim_window)
