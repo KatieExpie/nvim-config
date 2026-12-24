@@ -1,10 +1,15 @@
+---@brief
+--- all the action that can be performed
+
+local explorer = require("KFileExplorer.explorer")
+
 local actions = {}
 
 ---@class KFEActions
 
 --- Opens the explorer
 function actions.openExplorer()
-    print("Testing")
+    explorer.open()
 end
 
 return actions
