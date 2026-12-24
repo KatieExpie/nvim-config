@@ -7,7 +7,7 @@ local highlight_groups = {}
 
 --- Sets up all the highlight groups
 function highlight_groups.setup()
-    vim.api.nvim_set_hl(0, "KFENormal", { link = "Grey" })
+    vim.api.nvim_set_hl(0, "KFENormal", { link = "Normal" })
 end
 
 return highlight_groups
