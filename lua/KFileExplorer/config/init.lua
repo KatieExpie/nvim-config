@@ -1,0 +1,23 @@
+---@brief
+--- Provides a way to configure the way the window looks
+
+local config = {}
+
+---@class KFEConfig
+---@field tab_style string
+
+---@type KFEConfig
+config.current_configuration = {
+    tab_style = "\t"
+}
+
+---Sets the configurations used
+---@param user_configuration table? user defined configurations
+function config.setup(user_configuration)
+    if user_configuration then
+        config.current_configuration =
+            vim.tbl_deep_extend("force", config.current_configuration, user_configuration)
+    end
+end
+
+return config
