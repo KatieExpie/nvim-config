@@ -75,6 +75,9 @@ function window.open(buffer)
     local nvim_window = vim.api.nvim_open_win(buffer, true, {
         relative = "editor",
 
+        title = " File Explorer ",
+        title_pos = "center",
+
         width = config.current_configuration.window_width,
         height = config.current_configuration.window_height,
 
