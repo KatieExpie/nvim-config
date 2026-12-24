@@ -1,7 +1,15 @@
+---@brief
+--- The main file for KFileExplorer
+
+local config = require("KFileExplorer.config")
+
 local kfile_explorer = {}
 
-function kfile_explorer.setup()
-    print("Hello Explorer")
+---@class KFileExplorer
+
+---@param configurations table user defined configurations 
+function kfile_explorer.setup(configurations)
+    config.setup(configurations)
 end
 
 return kfile_explorer
