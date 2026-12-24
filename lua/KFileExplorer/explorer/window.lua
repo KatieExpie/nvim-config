@@ -51,6 +51,21 @@ local function setOptions(nvim_window)
     vim.api.nvim_set_option_value("winhl", formatHLOptions(window.information), { win = nvim_window })
 end
 
+--- Captures the mouse in the current window
+---@param nvim_window table
+local function captureMouse(nvim_window)
+    local normal_mouse_state = vim.o.mouse
+    vim.o.mouse = ""
+
+    vim.api.nvim_create_autocmd("WinClosed", {
+        pattern = tostring(nvim_window),
+        once = true,
+        callback = function()
+            vim.o.mouse = normal_mouse_state
+        end
+    })
+end
+
 --- Opens the window
 ---@param buffer table a vim buffer
 function window.open(buffer)
@@ -73,6 +88,7 @@ function window.open(buffer)
     setOptions(nvim_window)
 
     window.setModifiable(false)
+    captureMouse(nvim_window)
 end
 
 --- Sets weather the window is modidiable
