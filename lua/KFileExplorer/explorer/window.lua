@@ -9,13 +9,15 @@ local window = {}
 ---@field x_pos integer
 ---@field y_pos integer
 ---@field normal_hl string
+---@field border_hl string
 
 ---@type KFEWindow
 window.information = {
     x_pos = 0,
     y_pos = 0,
 
-    normal_hl = "NormalFloat:KFENormal"
+    normal_hl = "NormalFloat:KFENormal",
+    border_hl = "FloatBorder:KFEBorder"
 }
 
 --- Sets the windows x position
@@ -39,7 +41,8 @@ end
 ---@param window_information KFEWindow the window information
 ---@return string
 local function formatHLOptions(window_information)
-    return window_information.normal_hl
+    return window_information.normal_hl .. ","
+        .. window_information.border_hl
 end
 
 --- Sets the window options
