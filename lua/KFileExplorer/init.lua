@@ -1,6 +1,7 @@
 ---@brief
 --- The main file for KFileExplorer
 
+local highlight_groups = require("KFileExplorer.highlight-groups")
 local config = require("KFileExplorer.config")
 
 local kfile_explorer = {}
@@ -9,6 +10,8 @@ local kfile_explorer = {}
 
 ---@param configurations table user defined configurations 
 function kfile_explorer.setup(configurations)
+    highlight_groups.setup()
+
     config.setup(configurations)
 end
 
