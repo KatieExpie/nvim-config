@@ -105,6 +105,25 @@ end
 function window.setModifiable(buffer, is_modidiable)
     vim.bo[buffer].modifiable  = is_modidiable
 end
+
+--- Appends to the windows buffer
+---@param buffer table the buffer id
+---@param text string the text to put on the buffer
+---@param highlight_group string the highlight group used for the text
+---@param namespace table the namespace it will all be under
+function window.appendToWindow(buffer, text, highlight_group, namespace)
+    vim.api.nvim_buf_set_extmark(
+        buffer,
+        namespace,
+        window.information.lines_written,
+        0,
+        {
+            virt_text = {
+                {text, highlight_group}
+            }
+        })
+
+    window.information.lines_written = window.information.lines_written + 1
 end
 
 return window
