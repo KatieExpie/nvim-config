@@ -11,6 +11,7 @@ local window = {}
 ---@field normal_hl string
 ---@field border_hl string
 ---@field title_hl string
+---@field lines_written integer
 
 ---@type KFEWindow
 window.information = {
@@ -20,6 +21,8 @@ window.information = {
     normal_hl = "NormalFloat:KFENormal",
     border_hl = "FloatBorder:KFEBorder",
     title_hl = "FloatTitle:KFEBorder",
+
+    lines_written = 0,
 }
 
 --- Sets the windows x position
@@ -93,15 +96,15 @@ function window.open(buffer)
 
     setOptions(nvim_window)
 
-    window.setModifiable(false)
+    window.setModifiable(buffer, false)
     captureMouse(nvim_window)
 end
 
 --- Sets weather the window is modidiable
 ---@param is_modidiable boolean
-function window.setModifiable(is_modidiable)
-    local buffer_id = vim.api.nvim_win_get_buf(0)
-    vim.bo[buffer_id].modifiable  = is_modidiable
+function window.setModifiable(buffer, is_modidiable)
+    vim.bo[buffer].modifiable  = is_modidiable
+end
 end
 
 return window
