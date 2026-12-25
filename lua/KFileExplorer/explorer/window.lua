@@ -126,4 +126,16 @@ function window.appendToWindow(buffer, text, highlight_group, namespace)
     window.information.lines_written = window.information.lines_written + 1
 end
 
+--- Draws the contents of the window
+---@param buffer table the buffer to draw contents to
+function window.drawContents(buffer)
+    local namespace = vim.api.nvim_create_namespace("KFEWindowNamespace")
+
+    window.setModifiable(buffer, true)
+
+    window.appendToWindow(buffer, "test", "Normal", namespace)
+
+    window.setModifiable(buffer, false)
+end
+
 return window
