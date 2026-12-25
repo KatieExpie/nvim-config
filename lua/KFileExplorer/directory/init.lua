@@ -7,29 +7,29 @@ local directory = {}
 ---@field workspace string?
 
 ---@type KFEDirectory
-local paths = {
+directory.paths = {
     workspace = nil
 }
 
 --- Gets paths listed om directory.paths
 function directory.getPaths()
-    paths.workspace = vim.fn.getcwd()
+    directory.paths.workspace = vim.fn.getcwd()
 end
 
 --- Gets the current workspace path
 ---@return string? # returns `nil` if `directory.getPaths()` isnt called before hand
 function directory.getWorkspacePath()
-    return paths.workspace
+    return directory.paths.workspace
 end
 
 --- Gets the top level folder name of the workspace
 ---@return string? # returns `nil` if `directory.getPaths()` isnt called before hand
 function directory.getWorkspaceFolderName()
     if directory.paths.workspace == nil then
-        return paths.workspace
+        return directory.paths.workspace
     end
 
-    return vim.fn.fnamemodify(paths.workspace, ":t")
+    return vim.fn.fnamemodify(directory.paths.workspace, ":t")
 end
 
 return directory
