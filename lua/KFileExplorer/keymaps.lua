@@ -17,7 +17,10 @@ function keymap.set(buffer)
         window.appendToWindow(buffer, directory.getWorkspaceFolderName(), "KFEWorkspaceName")
 
         window.setModifiable(buffer, false)
-    end)
+    end, {
+        buffer = buffer,
+        silent = true
+    })
 end
 
 return keymap
