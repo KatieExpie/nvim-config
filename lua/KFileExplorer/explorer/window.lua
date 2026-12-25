@@ -2,6 +2,7 @@
 --- The window of the user will look over
 
 local config = require("KFileExplorer.config")
+local directory = require("KFileExplorer.directory")
 
 local window = {}
 
@@ -11,6 +12,7 @@ local window = {}
 ---@field normal_hl string
 ---@field border_hl string
 ---@field title_hl string
+---@field namespace table?
 ---@field lines_written integer
 
 ---@type KFEWindow
@@ -22,6 +24,7 @@ window.information = {
     border_hl = "FloatBorder:KFEBorder",
     title_hl = "FloatTitle:KFEBorder",
 
+    namespace = nil,
     lines_written = 0,
 }
 
@@ -78,6 +81,8 @@ function window.open(buffer)
     window.information.x_pos = setXPos(config.current_configuration.window_position)
     window.information.y_pos = math.floor((vim.o.lines - config.current_configuration.window_height) / 2)
 
+    window.information.namespace = vim.api.nvim_create_namespace("KFENamespace")
+
     local nvim_window = vim.api.nvim_open_win(buffer, true, {
         relative = "editor",
 
@@ -108,13 +113,12 @@ end
 
 --- Appends to the windows buffer
 ---@param buffer table the buffer id
----@param text string the text to put on the buffer
+---@param text string? the text to put on the buffer
 ---@param highlight_group string the highlight group used for the text
----@param namespace table the namespace it will all be under
-function window.appendToWindow(buffer, text, highlight_group, namespace)
+function window.appendToWindow(buffer, text, highlight_group)
     vim.api.nvim_buf_set_extmark(
         buffer,
-        namespace,
+        window.information.namespace,
         window.information.lines_written,
         0,
         {
@@ -126,14 +130,18 @@ function window.appendToWindow(buffer, text, highlight_group, namespace)
     window.information.lines_written = window.information.lines_written + 1
 end
 
+function window.clearWindow(buffer)
+    vim.api.nvim_buf_clear_namespace(buffer, window.information.namespace, 0, -1)
+    vim.api.nvim_buf_set_lines(buffer, 0, -1, false, {})
+    window.information.lines_written = 0
+end
+
 --- Draws the contents of the window
 ---@param buffer table the buffer to draw contents to
 function window.drawContents(buffer)
-    local namespace = vim.api.nvim_create_namespace("KFEWindowNamespace")
-
     window.setModifiable(buffer, true)
 
-    window.appendToWindow(buffer, "test", "Normal", namespace)
+    window.appendToWindow(buffer, directory.getWorkspaceFolderName(), "KFEWorkspaceName")
 
     window.setModifiable(buffer, false)
 end
