@@ -4,11 +4,11 @@
 local directory = {}
 
 ---@class KFEDirectory
----@field workspace string
+---@field workspace string?
 
 ---@type KFEDirectory
-directory.paths = {
-    workspace = ""
+local paths = {
+    workspace = nil
 }
 
 --- Gets paths listed om directory.paths
