@@ -12,6 +12,7 @@ local explorere = {}
 function explorere.open()
     local buffer = explorer_buffer.create()
     window.open(buffer)
+    window.drawContents(buffer)
 end
 
 return explorere
